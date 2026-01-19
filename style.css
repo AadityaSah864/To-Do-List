@@ -1,0 +1,172 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif; /* Cleaner, more modern font */
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  min-height: 100vh;
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=2070');
+  background-size: cover;
+  background-position: center;
+}
+
+.to-do {
+  background: rgba(255, 255, 255, 0.1); /* Transparent white */
+  backdrop-filter: blur(15px); /* Frost effect */
+  -webkit-backdrop-filter: blur(15px);
+  padding: 30px;
+  width: 400px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  color: white;
+}
+
+h1 {
+  font-weight: 600;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.input-box {
+  margin-bottom: 25px;
+  display: flex;
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+}
+
+.input-box input {
+  flex: 1;
+  padding: 15px 20px;
+  border-radius: 12px 0 0 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  outline: none;
+  font-size: 16px;
+}
+
+#Btn {
+  padding: 0 25px;
+  border-radius: 0 12px 12px 0;
+  border: none;
+  background-color: #7b2ff7;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#Btn:hover {
+  background-color: #9d62ff;
+}
+
+/* List Items Styling */
+li {
+  list-style: none;
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 12px;
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: 0.3s;
+}
+
+li:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.02);
+}
+
+.completed span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.delete-btn {
+  background: rgba(255, 77, 77, 0.2);
+  color: #ff4d4d;
+  border: 1px solid #ff4d4d;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: #ff4d4d;
+  color: white;
+  transform: rotate(10deg); /* Playful hover effect */
+}
+
+/* Hide the default checkbox */
+.check {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* The container for the checkbox and text */
+.container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  font-size: 16px;
+  user-select: none;
+  gap: 15px;
+}
+
+/* Create a custom checkbox (the circle) */
+.checkmark {
+  height: 22px;
+  width: 22px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 2px solid #7b2ff7;
+  border-radius: 50%; /* Makes it circular */
+  transition: all 0.3s;
+  position: relative;
+}
+
+/* When the checkbox is checked, add a purple background */
+.container input:checked ~ .checkmark {
+  background-color: #7b2ff7;
+  box-shadow: 0 0 10px #7b2ff7; /* Neon glow */
+}
+
+/* Create the checkmark indicator (the white tick) - hidden when not checked */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark indicator (the white tick) */
+.checkmark:after {
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Add a strike-through to the text when checked */
+.container input:checked ~ span {
+  text-decoration: line-through;
+  opacity: 0.5;
+  color: #fff;
+}
